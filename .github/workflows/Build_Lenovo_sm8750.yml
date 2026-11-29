@@ -91,6 +91,8 @@ jobs:
       ENABLE_BBG: ${{ github.event.inputs.enable_bbg }}
       ENABLE_SUSFS: ${{ github.event.inputs.enable_susfs }}
       ENABLE_SIGNED: ${{ github.event.inputs.enable_signed }}
+      EXPECTED_SIZE: 0x0316
+      EXPECTED_HASH: "e3b8bf111a5f49b859da5aba964c61c4f4e2e53e10ea700094b156399a162a81"
     steps:
       - uses: actions/checkout@v5
         with:
@@ -454,7 +456,7 @@ jobs:
         run: |
           cd kernel_workspace
           echo "正在配置BakaSU..."
-          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/refs/heads/main/kernel/setup.sh" | bash -s 239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb
+          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/refs/heads/main/kernel/setup.sh" | bash -s main
           cd ./KernelSU 
           echo "KSUVER=$KSU_VERSION" >> $GITHUB_ENV
           echo "ksuver=$KSU_VERSION" >> $GITHUB_OUTPUT
