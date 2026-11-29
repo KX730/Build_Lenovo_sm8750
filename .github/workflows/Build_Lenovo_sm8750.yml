@@ -80,7 +80,6 @@ jobs:
     name: Build_${{ github.event.inputs.kernel_version }}
     runs-on: ubuntu-24.04
     env:
-      KSU_LOCAL_VERSION: 4471
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       KERNEL_VERSION: ${{ github.event.inputs.kernel_version }}
       CUSTOM_KERNEL_SUFFIX: ${{ github.event.inputs.custom_kernel_suffix }}
@@ -455,7 +454,7 @@ jobs:
         run: |
           cd kernel_workspace
           echo "正在配置BakaSU..."
-          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/refs/heads/main/kernel/setup.sh" | bash -s main
+          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/refs/heads/main/kernel/setup.sh" | bash -s 239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb
           cd ./KernelSU 
           echo "KSUVER=$KSU_VERSION" >> $GITHUB_ENV
           echo "ksuver=$KSU_VERSION" >> $GITHUB_OUTPUT
